@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mandella Busca Preço!</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f6f8;
+  color: #222;
+}
+header {
+  background: #123d70;
+  color: white;
+  padding: 25px 18px;
+}
+header h1 {
+  margin: 0;
+  font-size: 25px;
+}
+header p {
+  margin-bottom: 0;
+}
+main {
+  padding: 18px;
+}
+.busca {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #0001;
+}
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #f2b400;
+  color: #222;
+  font-size: 17px;
+  font-weight: bold;
+}
+h2 {
+  font-size: 19px;
+  margin-top: 25px;
+}
+.categorias {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.categoria {
+  background: white;
+  padding: 20px 10px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+.aviso {
+  font-size: 13px;
+  color: #666;
+  margin-top: 25px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mandella Busca Preço!</h1>
+  <p>Compare preços e economize nas suas compras.</p>
+</header>
+
+<main>
+  <section class="busca">
+    <h2>O que você quer encontrar?</h2>
+    <input
+      type="search"
+      id="produto"
+      placeholder="Ex.: arroz, leite, carne..."
+    >
+    <button onclick="buscar()">Buscar preços</button>
+    <p id="resultado"></p>
+  </section>
+
+  <h2>Explore as categorias</h2>
+
+  <div class="categorias">
+    <div class="categoria">Alimentos</div>
+    <div class="categoria">Bebidas</div>
+    <div class="categoria">Higiene</div>
+    <div class="categoria">Limpeza</div>
+    <div class="categoria">Açougue</div>
+    <div class="categoria">Hortifruti</div>
+  </div>
+
+  <p class="aviso">
+    Os preços estão sujeitos a alterações.
+    Confirme o valor e a disponibilidade com o estabelecimento.
+  </p>
+</main>
+
+<footer>
+  © 2026 Mandella Busca Preço!
+</footer>
+
+<script>
+function buscar() {
+  const produto = document.getElementById("produto").value.trim();
+
+  if (!produto) {
+    document.getElementById("resultado").innerText =
+      "Digite o nome de um produto para pesquisar.";
+    return;
+  }
+
+  document.getElementById("resultado").innerText =
+    "Pesquisa por '" + produto +
+    "' preparada. A conexão com os preços dos estabelecimentos será implementada na próxima etapa.";
+}
+</script>
+
+</body>
+</html>
